@@ -1,0 +1,20 @@
+
+{
+  "name": "wam-whatsapp-api",
+  "version": "1.0.0",
+  "description": "Official Node.js SDK for WAM WhatsApp API by SoftnCode",
+  "main": "lib/WAMWhatsApp.js",
+  "keywords": [
+    "wam",
+    "whatsapp",
+    "whatsapp-api",
+    "softncode",
+    "nodejs",
+    "sdk"
+  ],
+  "author": "SoftnCode",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.7.9"
+  }
+}

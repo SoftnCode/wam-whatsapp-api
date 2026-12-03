@@ -26,6 +26,13 @@ npm install axios
 
 Create an account at [WAM](https://wam.softncode.com) and obtain your API key.
 
+1. Visit [WAM WhatsApp](https://wam.softncode.com).
+2. Create an account or log in using your email address.
+3. Open your dashboard.
+4. Generate or copy your API key.
+
+Keep your API key secure. Never share it publicly or upload it to GitHub.
+
 ### 2. Initialize the client
 
 ```javascript

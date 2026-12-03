@@ -1,135 +1,75 @@
-# WAM WhatsApp API
+## Getting Started
 
-**Official Node.js SDK for WAM by SoftnCode**
+### 1. Get Your WAM API Key
 
-Send WhatsApp messages from your Node.js applications with a simple and developer-friendly API client.
+1. Visit [https://wam.softncode.com](https://wam.softncode.com).
+2. Create an account or log in using your email address.
+3. Connect your WhatsApp account by scanning the QR code.
+4. Open your dashboard and generate or copy your API key.
 
-[Website](https://wam.softncode.com) · [SoftnCode](https://softncode.com)
+Keep your API key private. Never share it publicly.
 
-## Features
+### 2. Install the SDK
 
-- Simple Node.js integration
-- Secure API key authentication
-- Send WhatsApp messages programmatically
-- JSON-based API responses
-- Message quota management through WAM
+Make sure [Node.js](https://nodejs.org/) is installed on your computer.
 
-## Installation
+1. Create a folder for your project.
+2. Open **Command Prompt (CMD)** inside that folder.
+3. Initialize your Node.js project:
 
-```bash
+```cmd
+npm init -y
+```
+
+4. Install the required SDK dependency:
+
+```cmd
 npm install axios
 ```
 
-## Getting Started
+5. Download the WAM SDK from [GitHub](https://github.com/SoftnCode/wam-whatsapp-api) using **Code → Download ZIP**.
+6. Extract the downloaded folder into your project folder.
 
-### 1. Get your API Key
+### 3. Set Your API Key
 
-1. Visit [WAM WhatsApp](https://wam.softncode.com).
-2. Create an account or log in using your email address.
-3. Open your dashboard.
-4. Generate or copy your API key.
+In the same CMD window, enter the following command:
 
-Keep your API key secure. Never share it publicly or upload it to GitHub.
+**Windows CMD:**
 
-### 2. Initialize the client
-
-```javascript
-const WAMWhatsApp = require('./lib/WAMWhatsApp');
-
-const wam = new WAMWhatsApp('YOUR_API_KEY');
+```cmd
+set WAM_API_KEY=YOUR_API_KEY
 ```
 
-### 3. Send a WhatsApp message
+Replace `YOUR_API_KEY` with the API key copied from your WAM dashboard.
 
-```javascript
-async function sendWhatsAppMessage() {
-    try {
-        const result = await wam.sendMessage(
-            '14155550123',
-            'Hello! This message was sent using WAM.'
-        );
+Keep this CMD window open while using the SDK.
 
-        console.log(result);
+### 4. Start Sending WhatsApp Messages
 
-    } catch (error) {
-        console.error(error.message);
-    }
-}
+In CMD, run:
 
-sendWhatsAppMessage();
+```cmd
+node examples/send-message.js
 ```
 
-## Get Your API Key
+The program will ask you:
 
-To use the WAM WhatsApp API:
+**Enter recipient WhatsApp number:**
 
-1. Visit [WAM WhatsApp](https://wam.softncode.com).
-2. Create an account or log in using your email address.
-3. Open your dashboard.
-4. Generate or copy your API key.
+Enter the recipient's number with the country code, without the plus sign.
 
-Keep your API key secure. Never share it publicly or upload it to GitHub.
+Example:
 
-### Send Message
-
-**Endpoint**
-
-`POST https://wam.softncode.com/api/send`
-
-**Authentication**
-
-```http
-Authorization: Bearer YOUR_API_KEY
-Content-Type: application/json
+```text
+14155550123 (according to your country pattern without + sign)
 ```
 
-**Request Body**
+**Enter your message:**
 
-```json
-{
-  "phone": "14155550123",
-  "message": "Hello from WAM!"
-}
-```
+Type the message you want to send and press Enter.
 
-**Successful Response**
+### 5. Message Sent Successfully!
 
-```json
-{
-  "success": true,
-  "message": "Message sent successfully",
-  "used": 1,
-  "remaining_quota": 999
-}
-```
+The SDK will send your message through the WhatsApp account connected to your WAM dashboard and display the API response in CMD.
 
-## Error Handling
-
-The API may return the following HTTP errors:
-
-| Status | Description |
-|---|---|
-| 400 | Missing phone or message |
-| 401 | Missing or invalid API key |
-| 403 | Account suspended |
-| 429 | Monthly message quota exceeded |
-| 500 | WhatsApp engine failed |
-
-## Security
-
-- Keep your API key private.
-- Never commit API keys to GitHub.
-- Use environment variables in production.
-- Do not expose your API key in frontend JavaScript.
-
-## License
-
-MIT License
-
-## Developed By
-
-**SoftnCode**
-
-Website: https://softncode.com
-
-WAM: https://wam.softncode.com
+You can now send WhatsApp messages directly from your Node.js applications using WAM.
